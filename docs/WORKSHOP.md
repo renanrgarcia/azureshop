@@ -52,7 +52,7 @@ Este guia de apoio é um roteiro Hands-on Lab para executar do projeto completo 
 
 | Arquivo | Papel |
 |---|---|
-| `package.json` | Scripts `dev`, `start` e `test`; Node.js `>=20`. |
+| `package.json` | Scripts `dev`, `start` e `test`; Node.js `>=22`. |
 | `src/server.js` | Entrada da aplicação. |
 | `src/app.js` | API, incluido `/api/health`, `/api/products` e pedidos. |
 | `.env.example` | Modelo local seguro; padrão `DB_PROVIDER=sqlite`. |
@@ -217,7 +217,7 @@ O script consulta apenas conta, providers, SKUs de VM, uso de compute, catálogo
    ```bash
    sudo apt-get update
    sudo apt-get install -y git curl
-   curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
    sudo apt-get install -y nodejs
    git clone https://github.com/highexpert-tecnologia/azureshop.git ~/azureshop
    cd ~/azureshop
@@ -264,7 +264,7 @@ Copilot **não provisiona recursos Azure, não executa migração sozinho e não
    ```
 
 5. Compare a resposta com os arquivos reais:
-   - `package.json`: Node `>=20`, `npm start` executa `node src/server.js`, `npm test` executa `node --test`;
+   - `package.json`: Node `>=22`, `npm start` executa `node src/server.js`, `npm test` executa `node --test`;
    - `src/app.js`: health em `/api/health`;
    - `src/config.js`: banco padrão SQLite e variáveis Azure SQL;
    - `Dockerfile`: porta 3000 e Node 22 na imagem.
@@ -330,7 +330,7 @@ Copilot **não provisiona recursos Azure, não executa migração sozinho e não
    - Resource group: o RG do Lab 1;
    - Name: `[definir: nome globalmente unico]`;
    - Publish: Code;
-   - Runtime stack: uma versão Node.js disponível no Portal que atenda ao `engines.node >=20` do `package.json`;
+   - Runtime stack: uma versão Node.js disponível no Portal que atenda ao `engines.node >=22` do `package.json`;
    - Operating System: Linux;
    - App Service Plan: o plano criado.
 4. Em **Environment variables**, configure apenas:

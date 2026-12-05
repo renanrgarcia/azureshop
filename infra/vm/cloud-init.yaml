@@ -29,7 +29,7 @@ write_files:
       WantedBy=multi-user.target
 
 runcmd:
-  - curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+  - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
   - apt-get install -y nodejs
   - mkdir -p /opt/azure-shop/data
   - chown -R azureuser:azureuser /opt/azure-shop

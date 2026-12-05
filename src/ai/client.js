@@ -41,9 +41,8 @@ async function recommend({ products, interest }) {
 
     if (!response.ok) {
       const detail = await response.text();
-      const error = new Error(`Azure OpenAI respondeu ${response.status}: ${detail.slice(0, 300)}`);
-      error.status = 502;
-      throw error;
+      console.error(`Azure OpenAI respondeu ${response.status}: ${detail.slice(0, 300)}`);
+      throw Object.assign(new Error('Falha ao consultar o serviço de IA.'), { status: 502 });
     }
 
     const data = await response.json();
