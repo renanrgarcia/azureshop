@@ -340,6 +340,9 @@ Copilot **não provisiona recursos Azure, não executa migração sozinho e não
    | `APP_ENV` | `azure` |
    | `DB_PROVIDER` | `sqlite` |
    | `SQLITE_PATH` | `/home/data/loja.db` |
+   | `SCM_DO_BUILD_DURING_DEPLOYMENT` | `true` |
+
+   `SCM_DO_BUILD_DURING_DEPLOYMENT=true` é obrigatório: o ZIP não leva `node_modules`, e o `az webapp deploy` não instala dependências em Linux sem esse App Setting. Sem ele, o site não inicia (`Cannot find module 'express'`) e o deploy falha após ~10 minutos.
 
 5. Crie o recurso e copie o **Default domain** quando estiver `Running`.
 
@@ -385,7 +388,7 @@ O Portal cria o App Service; a publicação usa um único fluxo: ZIP pelo Cloud 
 
 **Resultado esperado:** health retorna `status: ok`, catálogo responde e UI funciona.
 
-**Falhas e contingência:** runtime incompatível -> revise `package.json` e stack. Falha de ZIP -> confira se `package.json`, `src/` e `public/` estão na raiz do ZIP. Sem quota -> ambiente compartilhado.
+**Falhas e contingência:** runtime incompatível -> revise `package.json` e stack. Falha de ZIP -> confira se `package.json`, `src/` e `public/` estão na raiz do ZIP. `Build successful` em ~1 s e "Site failed to start" -> faltou `SCM_DO_BUILD_DURING_DEPLOYMENT=true`; defina-o e repita o deploy. Sem quota -> ambiente compartilhado.
 
 **Custo e cleanup:** plano fica cobrado enquanto ativo; acompanhe Cost Management e remova somente com autorização.
 
@@ -810,6 +813,7 @@ Portanto, provisionar Foundry não significa que a aplicação já está integra
 | Sintoma | Causa provável | Correção segura |
 |---|---|---|
 | `SkuNotAvailable` | Capacidade regional dinâmica | Consulte Portal/`az vm list-skus`, escolha alternativa aprovada ou use demonstração. |
+| Deploy ZIP: "Site failed to start" após ~10 min | Dependências não instaladas (`node_modules` fora do ZIP e sem build) | Defina `SCM_DO_BUILD_DURING_DEPLOYMENT=true` nas Environment variables e repita `az webapp deploy`. |
 | Quota B1 insuficiente | Limite de App Service da subscription | Valide quota antes do Lab 5; use SKU/região/subscription aprovada ou ambiente compartilhado. |
 | `terraform plan` cria Dia 1 | Nome/RG/data source divergente | não aplique; corrija `terraform.tfvars` não secreto. |
 | SQL health 503 | Credencial, schema, DNS ou TCP | não exponha senha; valide schema, PE, DNS, VNet Integration e 1433 em ordem. |

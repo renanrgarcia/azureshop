@@ -38,5 +38,6 @@ Consulte também a [arquitetura de referência](docs/ARCHITECTURE.md).
 - **Porta:** a aplicação escuta em `PORT` (padrão `3000`). Na publicação por código, use o `PORT` fornecido pela plataforma. No contêiner, configure `WEBSITES_PORT=3000` ou a porta de destino equivalente.
 - **Health check:** configure o caminho `/api/health`; ele retorna `200` com o banco disponível e `503` em falha.
 - **Configuração:** use App Settings com `APP_ENV=production`, `NODE_ENV=production`, `DB_PROVIDER=sqlserver`, `AZURE_SQL_AUTH=managedIdentity`, `AZURE_SQL_SERVER` e `AZURE_SQL_DATABASE`. Valores inválidos de `DB_PROVIDER`, `AZURE_SQL_AUTH` ou `PORT` interrompem a inicialização sem expor o valor recebido.
+- **Build no deploy por código:** com ZIP sem `node_modules`, defina `SCM_DO_BUILD_DURING_DEPLOYMENT=true`; o `az webapp deploy` não instala dependências em Linux por padrão e, sem isso, o site não inicia.
 - **Identidade e banco:** habilite a identidade gerenciada e conceda as permissões SQL necessárias, inclusive para os ajustes de esquema executados na inicialização. Prepare as tabelas-base antes do primeiro início.
 - **Dados:** trocar `DB_PROVIDER` não migra dados existentes. SQLite local não é adequado para persistência durável nem para scale-out.
